@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forge — Free Fire Sensi</title>
+  <meta name="description" content="Phone-fit Free Fire sensitivity and DPI. RAM, refresh rate, and grip — practice numbers, not a hack." />
+  <meta name="theme-color" content="#100e0c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #100e0c;
+      --surface: #1c1814;
+      --surface-2: #271f18;
+      --fg: #f6f1ea;
+      --muted: #b3a89c;
+      --primary: #ff6a1a;
+      --primary-fg: #1a0d05;
+      --border: #3a322a;
+      --sans: "Outfit", "Noto Sans Devanagari", ui-sans-serif, system-ui, sans-serif;
+      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; -webkit-font-smoothing: antialiased; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    h1, h2 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a { color: var(--primary); }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(10px);
+    }
+    .bar { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; color: inherit; text-decoration: none; }
+    .mark {
+      width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
+      display: grid; place-items: center; background: var(--primary); color: var(--primary-fg);
+    }
+    .word { font-family: var(--display); font-size: 1.7rem; letter-spacing: 0.04em; line-height: 1; }
+    .kicker { display: block; color: var(--muted); font-size: 0.75rem; }
+    .lang, .chip, .save, .copy, .ghost {
+      min-height: 2.75rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); padding: 0 1rem;
+    }
+    .lang { font-size: 0.9rem; }
+    main { display: grid; gap: 2rem; padding: 2rem 0 3rem; }
+    @media (min-width: 960px) {
+      main { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+      aside { position: sticky; top: 6rem; }
+    }
+    .eyebrow { color: var(--primary); font-size: 0.8rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; }
+    h1 { font-family: var(--display); font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 0.92; margin: 0.6rem 0 0; font-weight: 600; }
+    .lede { color: var(--muted); max-width: 38rem; }
+    form, .stack { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.5rem; }
+    label span, legend { color: var(--muted); font-size: 0.9rem; }
+    input {
+      width: 100%; min-height: 3rem; margin-top: 0.4rem; border-radius: 0.8rem;
+      border: 1px solid var(--border); background: var(--surface); color: var(--fg); padding: 0 0.9rem;
+    }
+    input:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    fieldset { border: 0; margin: 0; padding: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
+    .chip[aria-pressed="true"], .feel button[aria-pressed="true"] {
+      background: var(--primary); color: var(--primary-fg); border-color: var(--primary);
+    }
+    .feel { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; }
+    .feel button { min-height: 2.75rem; border-radius: 0.8rem; border: 1px solid var(--border); background: var(--surface); font-weight: 650; }
+    .ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.75rem; margin-bottom: 0.4rem; }
+    .card { border: 1px solid var(--border); background: var(--surface); border-radius: 1rem; padding: 1.25rem; }
+    .dpi { font-family: var(--display); font-size: 5rem; line-height: 0.85; color: var(--primary); margin: 0.2rem 0; font-variant-numeric: tabular-nums; }
+    .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1rem; }
+    .meta div, .stat { background: var(--surface-2); border-radius: 0.8rem; padding: 0.7rem; }
+    .meta small, .stat small { color: var(--muted); display: block; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.8rem; list-style: none; padding: 0; }
+    .stat { display: flex; align-items: flex-end; justify-content: space-between; border: 1px solid var(--border); background: transparent; }
+    .stat b { font-family: var(--display); font-size: 1.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .copy, .save { border-radius: 0.8rem; min-height: 3rem; font-weight: 650; flex: 1; }
+    .copy { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .tips { margin: 0.8rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+    .fine { color: var(--muted); font-size: 0.75rem; }
+    .saved-list { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-direction: column; gap: 0.45rem; }
+    .saved-list li { display: flex; gap: 0.4rem; align-items: center; border: 1px solid var(--border); border-radius: 0.8rem; background: var(--surface); padding: 0.25rem; }
+    .saved-list button.use { flex: 1; text-align: left; background: none; border: 0; min-height: 2.75rem; padding: 0 0.6rem; }
+    h2 { font-family: var(--display); font-size: 2rem; margin: 2rem 0 0; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#studio">
+        <span class="mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        </span>
+        <span><span class="word">FORGE</span><span class="kicker" id="brandKicker">Free Fire sensi studio</span></span>
+      </a>
+      <button class="lang" id="langBtn" type="button">हिंदी</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <main id="studio">
+      <section>
+        <p class="eyebrow" id="eyebrow">Free Fire sensi studio</p>
+        <h1 id="title">Settings that fit the phone in your hand.</h1>
+        <p class="lede" id="lede"></p>
+        <form id="form"></form>
+        <h2 id="savedTitle"></h2>
+        <p class="fine" id="empty"></p>
+        <ul class="saved-list" id="saved"></ul>
+      </section>
+      <aside>
+        <div class="card">
+          <p class="eyebrow" id="resultLabel"></p>
+          <h2 id="cardName" style="margin-top:0.35rem">FORGE</h2>
+          <p class="fine" id="cardSpec"></p>
+          <p class="fine" id="dpiLabel" style="margin-top:1.2rem"></p>
+          <p class="dpi" id="dpi">411</p>
+          <p class="fine" id="iosNote" hidden></p>
+          <div class="meta" id="meta"></div>
+          <ul class="stats" id="stats"></ul>
+          <div class="actions">
+            <button class="copy" id="copyBtn" type="button"></button>
+            <button class="save" id="saveBtn" type="button"></button>
+          </div>
+          <h3 id="tipsTitle" style="margin-bottom:0"></h3>
+          <ul class="tips" id="tips"></ul>
+        </div>
+        <p class="fine" id="disclaimer"></p>
+        <p class="fine"><a href="https://github.com/chwdhry007-ops">GitHub profile</a></p>
+      </aside>
+    </main>
+  </div>
+  <script>
+    const RAMS = [2, 3, 4, 6, 8, 12, 16];
+    const HZS = [60, 90, 120, 144];
+    const TEXT = {
+      en: {
+        kicker: "Free Fire sensi studio",
+        title: "Settings that fit the phone in your hand.",
+        lede: "Choose RAM, refresh rate, and how you hold the phone. Forge gives DPI and in-game sensitivity — practice numbers, not a hack.",
+        phone: "Phone name", phonePh: "Redmi Note 13", platform: "Platform", android: "Android", ios: "iPhone",
+        ram: "RAM", hz: "Refresh rate", grip: "Grip", role: "Play style", feel: "Feel", softer: "Softer", snappier: "Snappier",
+        result: "Your setup", dpi: "Custom DPI", noDpi: "iPhone has no system DPI. Use the in-game numbers only.", noDpiShort: "In-game only",
+        graphics: "Graphics", graphicsSmooth: "Smooth", frames: "Frame rate", fire: "Fire button",
+        copy: "Copy settings", copied: "Copied", save: "Save this setup", kept: "Saved",
+        saved: "Saved on this phone", empty: "Nothing saved yet. Dial a setup, then keep it here.", remove: "Remove",
+        disclaimer: "For the training ground. Forge does not touch game files.", lang: "हिंदी", tipsTitle: "How to apply",
+        grips: { thumb: "Two thumb", claw: "Claw", gyro: "Gyro" },
+        roles: { rusher: "Rush", hybrid: "Balanced", sniper: "Sniper" },
+        framesLabel: { medium: "Medium", high: "High", ultra: "Ultra" },
+        fireSize: { medium: "Medium", large: "Large" },
+        stats: { general: "General", redDot: "Red dot", scope2x: "2x scope", scope4x: "4x scope", awm: "AWM scope", freeLook: "Free look" },
+        tips: {
+          smooth: "Leave graphics on Smooth in ranked. Frames beat pretty maps.",
+          lowram: "Under 4 GB, don't chase Ultra frames — the aim starts to jitter.",
+          gyro: "Turn gyroscope on, then drop scope sensitivity if the crosshair drifts.",
+          rush: "Rush numbers sit higher so flicks land. Step Softer if you overshoot.",
+          snipe: "Sniper scopes are pulled down so the AWM doesn't fly past the head.",
+          ios: "On iPhone, paste the in-game sensitivity only. There is no DPI slider.",
+          range: "Empty one magazine in the training ground before you queue a match."
+        }
+      },
+      hi: {
+        kicker: "Free Fire sensi studio",
+        title: "Jo phone haath mein hai, setting usi ke hisaab se.",
+        lede: "RAM, refresh rate aur grip chuno. Forge DPI aur in-game sensitivity dega — practice numbers, hack nahi.",
+        phone: "Phone ka naam", phonePh: "Redmi Note 13", platform: "Platform", android: "Android", ios: "iPhone",
+        ram: "RAM", hz: "Refresh rate", grip: "Grip", role: "Khelne ka style", feel: "Feel", softer: "Naram", snappier: "Tez",
+        result: "Aapki setup", dpi: "Custom DPI", noDpi: "iPhone pe system DPI nahi hota. Sirf in-game numbers daalo.", noDpiShort: "Sirf in-game",
+        graphics: "Graphics", graphicsSmooth: "Smooth", frames: "Frame rate", fire: "Fire button",
+        copy: "Settings copy karo", copied: "Copy ho gaya", save: "Yeh setup save karo", kept: "Save ho gaya",
+        saved: "Is phone pe saved", empty: "Abhi kuch saved nahi. Setup banao, phir yahin rakh lo.", remove: "Hatao",
+        disclaimer: "Training ground ke liye. Forge game files ko nahi chhedta.", lang: "English", tipsTitle: "Kaise lagayein",
+        grips: { thumb: "Do angutha", claw: "Claw", gyro: "Gyro" },
+        roles: { rusher: "Rush", hybrid: "Balanced", sniper: "Sniper" },
+        framesLabel: { medium: "Medium", high: "High", ultra: "Ultra" },
+        fireSize: { medium: "Medium", large: "Bada" },
+        stats: { general: "General", redDot: "Red dot", scope2x: "2x scope", scope4x: "4x scope", awm: "AWM scope", freeLook: "Free look" },
+        tips: {
+          smooth: "Ranked mein graphics Smooth hi rakho. Frames, khoobsurti se zyada maayne rakhte hain.",
+          lowram: "4 GB se kam pe Ultra frames mat chhedo — aim hilne lagta hai.",
+          gyro: "Gyroscope on karo. Crosshair bhaage to scope sensitivity thodi kam karo.",
+          rush: "Rush numbers thode unche hain taaki flick lage. Overshoot ho to Feel ko Naram ki taraf le jao.",
+          snipe: "Sniper scopes neeche hain taaki AWM sir ke paar na nikal jaaye.",
+          ios: "iPhone pe sirf in-game sensitivity paste karo. DPI ka slider nahi hota.",
+          range: "Match se pehle training ground mein ek magazine khaali karke dekh lo."
+        }
+      }
+    };
+    const KEY = "forge.pages.v1";
+    let lang = "en";
+    let input = { phone: "", platform: "android", ram: 6, hz: 90, grip: "thumb", role: "hybrid", feel: 0 };
+    let loadouts = [];
+    let copied = false, kept = false;
+    function clamp(n, min, max) { return Math.max(min, Math.min(max, Math.round(n))); }
+    function calc(i) {
+      let general = { rusher: 94, hybrid: 88, sniper: 80 }[i.role];
+      general += { thumb: -2, claw: 4, gyro: -6 }[i.grip];
+      general += { 60: 4, 90: 1, 120: -2, 144: -4 }[i.hz];
+      if (i.ram <= 3) general -= 3;
+      general += i.feel * 3;
+      general = clamp(general, 62, 100);
+      const redDot = clamp(general - 6 + (i.role === "rusher" ? 2 : 0), 52, 100);
+      const scope2x = clamp(Math.round(general * 0.72) + (i.role === "sniper" ? -4 : 0), 32, 90);
+      const scope4x = clamp(Math.round(general * 0.5) + (i.role === "sniper" ? -6 : 1), 22, 78);
+      const awm = clamp(Math.round(general * 0.4) + (i.role === "sniper" ? -4 : 0), 16, 68);
+      const freeLook = clamp(general - (i.grip === "gyro" ? 4 : 12), 42, 96);
+      let dpi = null;
+      if (i.platform === "android") {
+        dpi = i.ram <= 3 ? 360 : i.ram <= 4 ? 400 : i.ram <= 6 ? 411 : i.ram <= 8 ? 440 : 480;
+        if (i.grip === "gyro") dpi -= 20;
+        dpi += i.feel * 10;
+        dpi = clamp(dpi, 320, 560);
+      }
+      let frames = "medium";
+      if (i.ram <= 3) frames = i.hz >= 90 ? "high" : "medium";
+      else if (i.hz >= 120 && i.ram >= 6) frames = "ultra";
+      else if (i.hz >= 90) frames = "high";
+      const tips = ["smooth", "range"];
+      if (i.ram <= 3) tips.unshift("lowram");
+      if (i.platform === "ios") tips.unshift("ios");
+      if (i.grip === "gyro") tips.unshift("gyro");
+      if (i.role === "rusher") tips.unshift("rush");
+      if (i.role === "sniper") tips.unshift("snipe");
+      return { dpi, frames, general, redDot, scope2x, scope4x, awm, freeLook, fireButton: i.grip === "claw" ? "large" : "medium", tips: tips.slice(0, 3) };
+    }
+    function spec() {
+      const t = TEXT[lang];
+      const base = (input.platform === "android" ? "Android" : "iPhone") + " · " + input.ram + " GB · " + input.hz + " Hz · " + t.grips[input.grip] + " · " + t.roles[input.role];
+      return input.phone.trim() ? input.phone.trim() + " — " + base : base;
+    }
+    function persist() { localStorage.setItem(KEY, JSON.stringify({ lang, input, loadouts })); }
+    function esc(value) {
+      return String(value).replace(/["&<>]/g, (ch) => {
+        if (ch === '"') return String.fromCharCode(38) + "quot;";
+        if (ch === "&") return String.fromCharCode(38) + "amp;";
+        if (ch === "<") return String.fromCharCode(38) + "lt;";
+        return String.fromCharCode(38) + "gt;";
+      });
+    }
+    function chip(name, value, label) {
+      const on = String(input[name]) === String(value);
+      return '<button type="button" class="chip" data-k="' + name + '" data-v="' + value + '" aria-pressed="' + on + '">' + label + "</button>";
+    }
+    function render() {
+      const t = TEXT[lang];
+      const r = calc(input);
+      document.getElementById("brandKicker").textContent = t.kicker;
+      document.getElementById("eyebrow").textContent = t.kicker;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("lede").textContent = t.lede;
+      document.getElementById("langBtn").textContent = t.lang;
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      const feels = [-2, -1, 0, 1, 2].map((n) => '<button type="button" data-k="feel" data-v="' + n + '" aria-pressed="' + (input.feel === n) + '">' + (n > 0 ? "+" + n : n) + "</button>").join("");
+      document.getElementById("form").innerHTML =
+        '<label><span>' + t.phone + '</span><input id="phone" value="' + esc(input.phone) + '" placeholder="' + t.phonePh + '" /></label>' +
+        '<fieldset><legend>' + t.platform + '</legend><div class="chips">' + chip("platform", "android", t.android) + chip("platform", "ios", t.ios) + "</div></fieldset>" +
+        '<fieldset><legend>' + t.ram + '</legend><div class="chips">' + RAMS.map((n) => chip("ram", n, n + " GB")).join("") + "</div></fieldset>" +
+        '<fieldset><legend>' + t.hz + '</legend><div class="chips">' + HZS.map((n) => chip("hz", n, n + " Hz")).join("") + "</div></fieldset>" +
+        '<fieldset><legend>' + t.grip + '</legend><div class="chips">' + ["thumb", "claw", "gyro"].map((id) => chip("grip", id, t.grips[id])).join("") + "</div></fieldset>" +
+        '<fieldset><legend>' + t.role + '</legend><div class="chips">' + ["rusher", "hybrid", "sniper"].map((id) => chip("role", id, t.roles[id])).join("") + "</div></fieldset>" +
+        '<fieldset><legend>' + t.feel + '</legend><div class="ends"><span>' + t.softer + "</span><span>" + t.snappier + '</span></div><div class="feel">' + feels + "</div></fieldset>";
+      document.getElementById("savedTitle").textContent = t.saved;
+      document.getElementById("empty").hidden = loadouts.length > 0;
+      document.getElementById("empty").textContent = t.empty;
+      document.getElementById("saved").innerHTML = loadouts.map((item, idx) =>
+        '<li><button class="use" type="button" data-use="' + idx + '">' + esc(item.name) + '</button><button class="ghost" type="button" data-del="' + idx + '">' + t.remove + "</button></li>"
+      ).join("");
+      document.getElementById("resultLabel").textContent = t.result;
+      document.getElementById("cardName").textContent = input.phone.trim() || "FORGE";
+      document.getElementById("cardSpec").textContent = spec();
+      document.getElementById("dpiLabel").textContent = t.dpi;
+      document.getElementById("dpi").textContent = r.dpi ?? "—";
+      document.getElementById("iosNote").hidden = r.dpi !== null;
+      document.getElementById("iosNote").textContent = t.noDpi;
+      document.getElementById("meta").innerHTML =
+        "<div><small>" + t.graphics + "</small>" + t.graphicsSmooth + "</div>" +
+        "<div><small>" + t.frames + "</small>" + t.framesLabel[r.frames] + "</div>" +
+        "<div><small>" + t.fire + "</small>" + t.fireSize[r.fireButton] + "</div>";
+      const order = ["general", "redDot", "scope2x", "scope4x", "awm", "freeLook"];
+      document.getElementById("stats").innerHTML = order.map((key) => "<li class='stat'><small>" + t.stats[key] + "</small><b>" + r[key] + "</b></li>").join("");
+      document.getElementById("copyBtn").textContent = copied ? t.copied : t.copy;
+      document.getElementById("saveBtn").textContent = kept ? t.kept : t.save;
+      document.getElementById("tipsTitle").textContent = t.tipsTitle;
+      document.getElementById("tips").innerHTML = r.tips.map((id) => "<li>" + t.tips[id] + "</li>").join("");
+      document.getElementById("disclaimer").textContent = t.disclaimer;
+    }
+    function block() {
+      const t = TEXT[lang];
+      const r = calc(input);
+      return ["FORGE · Free Fire", spec(), "", t.dpi + ": " + (r.dpi ?? t.noDpiShort), t.graphics + ": " + t.graphicsSmooth, t.frames + ": " + t.framesLabel[r.frames], t.fire + ": " + t.fireSize[r.fireButton], "", t.stats.general + ": " + r.general, t.stats.redDot + ": " + r.redDot, t.stats.scope2x + ": " + r.scope2x, t.stats.scope4x + ": " + r.scope4x, t.stats.awm + ": " + r.awm, t.stats.freeLook + ": " + r.freeLook].join("\n");
+    }
+    document.body.addEventListener("click", (event) => {
+      const btn = event.target.closest("button");
+      if (!btn) return;
+      if (btn.id === "langBtn") { lang = lang === "en" ? "hi" : "en"; persist(); render(); return; }
+      if (btn.dataset.k) {
+        const key = btn.dataset.k;
+        let value = btn.dataset.v;
+        if (key === "ram" || key === "hz" || key === "feel") value = Number(value);
+        input = { ...input, [key]: value };
+        kept = false;
+        persist(); render(); return;
+      }
+      if (btn.id === "copyBtn") {
+        const text = block();
+        const done = () => { copied = true; render(); setTimeout(() => { copied = false; render(); }, 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(done);
+        else done();
+        return;
+      }
+      if (btn.id === "saveBtn") {
+        loadouts = [{ name: input.phone.trim() || spec(), input }, ...loadouts].slice(0, 8);
+        kept = true; persist(); render(); return;
+      }
+      if (btn.dataset.use != null) { input = loadouts[Number(btn.dataset.use)].input; kept = false; persist(); render(); }
+      if (btn.dataset.del != null) { loadouts = loadouts.filter((_, i) => i !== Number(btn.dataset.del)); persist(); render(); }
+    });
+    document.body.addEventListener("input", (event) => {
+      if (event.target.id !== "phone") return;
+      input = { ...input, phone: event.target.value };
+      document.getElementById("cardName").textContent = input.phone.trim() || "FORGE";
+      document.getElementById("cardSpec").textContent = spec();
+      persist();
+    });
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (raw && raw.input) { lang = raw.lang || "en"; input = { ...input, ...raw.input }; loadouts = raw.loadouts || []; }
+    } catch (e) {}
+    render();
+  </script>
+</body>
+</html>
